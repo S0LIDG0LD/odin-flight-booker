@@ -1,0 +1,18 @@
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+/Users/solidgold/.rbenv/versions/3.4.2/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-7g8f90 sitelibdir\=./.gem.20260206-60729-7g8f90 clean
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-7g8f90 sitelibdir\=./.gem.20260206-60729-7g8f90
+compiling cparse.c
+linking shared-object racc/cparse.bundle
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-7g8f90 sitelibdir\=./.gem.20260206-60729-7g8f90 install
+/usr/bin/install -c -m 0755 cparse.bundle ./.gem.20260206-60729-7g8f90/racc
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-7g8f90 sitelibdir\=./.gem.20260206-60729-7g8f90 clean

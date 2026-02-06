@@ -1,0 +1,23 @@
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/bootsnap-1.22.0/ext/bootsnap
+/Users/solidgold/.rbenv/versions/3.4.2/bin/ruby extconf.rb
+checking for fdatasync() in unistd.h... yes
+checking for fstatat() in sys/stat.h... yes
+checking for whether -D_GNU_SOURCE is accepted as CPPFLAGS... yes
+checking for whether -O3 is accepted as CFLAGS... yes
+checking for whether -std=c99 is accepted as CFLAGS... yes
+creating Makefile
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/bootsnap-1.22.0/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-yl22fg sitelibdir\=./.gem.20260206-60729-yl22fg clean
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/bootsnap-1.22.0/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-yl22fg sitelibdir\=./.gem.20260206-60729-yl22fg
+compiling bootsnap.c
+linking shared-object bootsnap/bootsnap.bundle
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/bootsnap-1.22.0/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-yl22fg sitelibdir\=./.gem.20260206-60729-yl22fg install
+/usr/bin/install -c -m 0755 bootsnap.bundle ./.gem.20260206-60729-yl22fg/bootsnap
+
+current directory: /Users/solidgold/Developer/repos/odin-flight-booker/vendor/bundle/ruby/3.4.0/gems/bootsnap-1.22.0/ext/bootsnap
+make DESTDIR\= sitearchdir\=./.gem.20260206-60729-yl22fg sitelibdir\=./.gem.20260206-60729-yl22fg clean

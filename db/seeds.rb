@@ -20,7 +20,7 @@ lhr = Airport.create!(code: "LHR", name: "London Heathrow")
 cdg = Airport.create!(code: "CDG", name: "Paris Charles de Gaulle")
 hnd = Airport.create!(code: "HND", name: "Tokyo Haneda")
 
-airports = [sfo, jfk, lhr, cdg, hnd]
+airports = [ sfo, jfk, lhr, cdg, hnd ]
 puts "Created #{Airport.count} airports."
 
 # 2. Create Flights
@@ -35,9 +35,9 @@ airports.each do |origin|
     3.times do |i|
       # Randomize date: between tomorrow and 2 weeks from now
       random_day = rand(1..14).days.from_now
-      
+
       # Randomize time: between 6 AM and 10 PM
-      departure_time = random_day.change(hour: rand(6..22), min: [0, 15, 30, 45].sample)
+      departure_time = random_day.change(hour: rand(6..22), min: [ 0, 15, 30, 45 ].sample)
 
       Flight.create!(
         departure_airport: origin,
@@ -45,7 +45,7 @@ airports.each do |origin|
         start_datetime: departure_time,
         duration: rand(120..720) # 2 to 12 hours
       )
-    end
+      end
   end
 end
 

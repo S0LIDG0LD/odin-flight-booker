@@ -1,0 +1,40 @@
+<h2> Search for Flights</h2>
+
+<%= form_with url: flights_path, method: :get do |f| %>
+  <div>
+    <%= f.label :departure_airport_id, "From:" %>
+    <%= f.select :departure_airport_id, options_for_select(@airport_options, params[:departure_airport_id]) %>
+  </div>
+
+  <div>
+    <%= f.label :arrival_airport_id, "To:" %>
+    <%= f.select :arrival_airport_id, options_for_select(@airport_options, params[:arrival_airport_id]) %>
+  </div>
+
+  <div>
+    <%= f.label :start_datetime, "Date:" %>
+    <%= f.select :start_datetime, options_for_select(@date_options, params[:start_datetime])%>
+  </div>
+
+  <div>
+    <%= f.label :passengers, "Number of Passengers:" %>
+    <%= f.select :passengers, options_for_select(@passenger_options, params[:passengers])%>
+  </div>
+
+  <%= f.submit "Search " %>
+<% end %>
+
+<% if @flights.present? %>
+  <h3>Results</h3>
+  <% @flights.each do |flight| %>
+    <p>
+      <%= flight.departure_airport.code %> -> <%= flight.arrival_airport.code %> |
+      Departs: <%= flight.start_datetime.strftime("%I:%M %p") %>
+    </p>
+  <% end %>
+  <% else %>
+    <p>No flights found</p>
+<% end %>
+
+
+
