@@ -11,7 +11,6 @@ The flight booking flow is:
 
 This is part of the Forms Project in The Odin Project’s Ruby on Rails Curriculum. Find it at <https://www.theodinproject.com/lessons/ruby-on-rails-flight-booker>
 
-
 This README would normally document whatever steps are necessary to get the
 application up and running.
 
