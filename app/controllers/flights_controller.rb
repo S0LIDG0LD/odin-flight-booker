@@ -3,7 +3,9 @@ class FlightsController < ApplicationController
     @airport_options = Airport.all.map { |a| [ a.name, a.id ] }
     @passenger_options = [ 1, 2, 3, 4 ]
 
-    @date_options = Flight.all.map { |f| [ f.start_datetime.strftime("%m/%d/%Y"), f.start_datetime.to_date ] }.uniq.sort
+    dates = Flight.pluck(:start_datetime).map(&:to_date).uniq.sort
+
+    @date_options = dates.map { |f| [ f.strftime("%d/%m/%Y"), f ] }
 
     if params[:departure_airport_id].present?
       @flights = Flight.where(
