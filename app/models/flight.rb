@@ -3,4 +3,22 @@ class Flight < ApplicationRecord
   belongs_to :arrival_airport, class_name: "Airport"
 
   validates :start_datetime, :duration, presence: true
+
+  def self.search(params)
+    results = all
+
+    if params.departure_airport_id.present?
+      results = results.where departure_airport_id == params.departure_airport_id
+    end
+
+    if params.arrival_airport_id.present?
+      results = results.where arrival_airport_id == params.arrival_airport_id
+    end
+
+    if params.start_datetime.present?
+      results = results.where start_datetime >= params.start_datetime.to_date
+    end
+
+    results
+  end
 end
