@@ -32,8 +32,8 @@
       Departs: <%= flight.start_datetime.strftime("%I:%M %p") %>
     </p>
   <% end %>
-  <% else %>
-    <p>No flights found</p>
+<% elsif params[:departure_airport_id].present? %>
+  <p>No flights found</p>
 <% end %>
 
 
