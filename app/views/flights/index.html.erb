@@ -2,36 +2,35 @@
 
 <%= form_with url: flights_path, method: :get do |f| %>
   <div>
-    <%= f.label :departure_airport_id, "From:" %>
     <%= f.select :departure_airport_id, options_for_select(@airport_options, params[:departure_airport_id]) %>
-  </div>
-
-  <div>
     <%= f.label :arrival_airport_id, "To:" %>
     <%= f.select :arrival_airport_id, options_for_select(@airport_options, params[:arrival_airport_id]) %>
-  </div>
-
-  <div>
-    <%= f.label :start_datetime, "Date:" %>
+    <%= f.label :start_datetime, "On:" %>
     <%= f.select :start_datetime, options_for_select(@date_options, params[:start_datetime])%>
-  </div>
-
-  <div>
-    <%= f.label :passengers, "Number of Passengers:" %>
+    <%= f.label :passengers, "Q.ty:" %>
     <%= f.select :passengers, options_for_select(@passenger_options, params[:passengers])%>
+    <%= f.submit "Search " %>
   </div>
-
-  <%= f.submit "Search " %>
 <% end %>
 
 <% if @flights.present? %>
-  <h3>Results</h3>
-  <% @flights.each do |flight| %>
-    <p>
-      <%= flight.departure_airport.code %> -> <%= flight.arrival_airport.code %> |
-      Departs: <%= flight.start_datetime.strftime("%I:%M %p") %>
-    </p>
+  <h3>Select a Flight</h3>
+  <%= form_with url: new_booking_path, method: :get, local: true do |f| %>
+    <%= hidden_field_tag :passengers, params[:passengers] %>
+    <% @flights.each do |flight| %>
+      <p>
+        <%= radio_button_tag :flight_id, flight.id %>
+        <%= flight.start_datetime.strftime("%I:%M %p") %>
+        <%= flight.departure_airport.name %> -> 
+        <%= flight.arrival_airport.name %> | 
+        <%= flight.duration / 60 %>h <%= flight.duration % 60 %>m
+      </p>
+    <% end %>
+    <div style="margin-top: 10px;">
+      <%= f.submit "Book" %>
+    </div>
   <% end %>
+
 <% elsif params[:departure_airport_id].present? %>
   <p>No flights found</p>
 <% end %>

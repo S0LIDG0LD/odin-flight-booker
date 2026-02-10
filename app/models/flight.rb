@@ -5,18 +5,18 @@ class Flight < ApplicationRecord
   validates :start_datetime, :duration, presence: true
 
   def self.search(params)
-    results = all
+    results = Flight.all
 
-    if params.departure_airport_id.present?
-      results = results.where departure_airport_id == params.departure_airport_id
+    if params[:departure_airport_id].present?
+      results = results.where departure_airport_id: params[:departure_airport_id]
     end
 
-    if params.arrival_airport_id.present?
-      results = results.where arrival_airport_id == params.arrival_airport_id
+    if params[:arrival_airport_id].present?
+      results = results.where arrival_airport_id: params[:arrival_airport_id]
     end
 
-    if params.start_datetime.present?
-      results = results.where start_datetime >= params.start_datetime.to_date
+    if params[:start_datetime].present?
+      results = results.where start_datetime: params[:start_datetime].to_date.all_day
     end
 
     results
