@@ -1,0 +1,23 @@
+<h2>Booking Confirmation!</h2>
+
+<div class="confirmation-box">
+  <h2>Reference #<%= @booking.id %></p>
+  
+  <h3>Flight Details</h3>
+  <p>
+    <strong>From:</strong> <% @booking.flight.departure_airport.code %> (<%= @booking.flight.departure_airport.name %>)
+    <strong>To:</strong> <%= @booking.flight.arrival_airport.code %> (<%= @booking.flight.arrival_airport.name %>)
+    <strong>Date:</strong> <%= @booking.flight.start_datetime.strftime("%B %d %Y at %I:%M %p") %>
+  </p>
+
+  <h3>Passenger List</h3>
+  <ul>
+    <% @booking.passengers.each do |passenger| %>
+      <li>
+        <strong><% passenger.name %></strong> (<%= passenger.email %>)
+      </li>
+    <% end %>
+  </ul>
+
+  <%= link_to 'Book Another Flight', root_path %>
+</div>
