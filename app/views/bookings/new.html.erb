@@ -1,2 +1,38 @@
-<h1>Bookings#new</h1>
-<p>Find me in app/views/bookings/new.html.erb</p>
+<h2>Complete your booking</h2>
+
+<div class="booking-summary" style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+  <h3>Flight Information</h3>
+  <p><strong>Flight ID:</strong> <%= @flight.id %></p>
+  <p><strong>From:</strong> <% @flight.departure_airport.code %> (<%= @flight.departure_airport.name %>)</p>
+  <p><strong>To:</strong> <%= @flight.arrival_airport.code %> (<%= @flight.arrival_airport.name %>)</p>
+  <p><strong>Date:</strong> <%= @flight.start_datetime.strftime("%B %d %Y at %I:%M %p") %></p>
+</div>
+
+<%= form_with model: @booking, local: true do |form| %>
+  
+  <%= form.hidden_field :flight_id, value: @flight.id %>
+  
+  <h4>Passenger Information</h4>
+
+  <%= form.fields_for :passengers do |passenger_form| %>
+  <div class="passenger-card" style="margin-bottom: 15px; padding: 10px; background: #f9f9f9;">
+    <h5>Passenger #<%= passenger_form.index + 1 %></h5>
+
+    <div>
+      <%= passenger_form.label :name %>
+      <%= passenger_form.text_field :name, required: true %>
+    </div>
+
+    <div>
+      <%= passenger_form.label :email %>
+      <%= passenger_form.text_field :email, required: true %>
+    </div>
+
+  </div>
+<% end %>
+    
+<div class="actions">
+  <%= form.submit "Book" %>
+</div>
+
+<% end %>

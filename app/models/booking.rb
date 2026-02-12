@@ -5,5 +5,5 @@ class Booking < ApplicationRecord
   has_many :passengers, dependent: :destroy
 
   # this is to have the nested passengers form
-  accept_nested_attributes_for :passengers
+  accepts_nested_attributes_for :passengers
 end
