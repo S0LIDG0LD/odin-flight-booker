@@ -12,8 +12,27 @@ class BookingsController < ApplicationController
   end
 
   def create
-    
+    @booking = Booking.new(booking_params)
+
+    if @booking.save
+      redirect_to booking_path(@booking), notice: "Booking Confirmed!"
+    else
+      @flight = Flight.find(booking_params[:flight_id])
+      render :new, status: :unprocessable_entity
+    end
   end
 
-  
+  def show
+    @booking = Booking.find(params[:id])
+    render :show
+  end
+
+  private
+
+  def booking_params
+    params.require(:booking).permit(
+      :flight_id,
+      passengers_attributes: [ :name, :email ]
+    )
+  end
 end
